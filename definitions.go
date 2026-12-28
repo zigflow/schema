@@ -254,6 +254,45 @@ var callTaskDefinition = &jsonschema.Schema{
 				},
 			},
 		},
+		{
+			Type:                  typeObject,
+			Title:                 "CallOpenAPI",
+			Description:           "Defines the OpenAPI operation to call.",
+			Required:              []string{propCall, propWith},
+			UnevaluatedProperties: falseSchema(),
+			AllOf: []*jsonschema.Schema{
+				{Ref: SchemaRef("taskBase")},
+				{
+					Properties: map[string]*jsonschema.Schema{
+						propCall: {Type: typeString, Const: utils.Ptr[any]("openapi")},
+						propWith: {
+							Type:                 typeObject,
+							Title:                "OpenAPIArguments",
+							Description:          "The OpenAPI call arguments.",
+							Required:             []string{"document", "operationId"},
+							AdditionalProperties: falseSchema(),
+							Properties: map[string]*jsonschema.Schema{
+								"document": {Ref: SchemaRef("externalResource")},
+								"operationId": {
+									Type:      typeString,
+									MinLength: utils.Ptr(1),
+								},
+								"parameters": {
+									Type:                 typeObject,
+									AdditionalProperties: trueSchema(),
+								},
+								propOutput: {
+									Type: typeString,
+									Enum: []any{"raw", "content", "response"},
+								},
+								"redirect":       {Type: typeBoolean},
+								"authentication": {Type: typeObject},
+							},
+						},
+					},
+				},
+			},
+		},
 	},
 }
 
