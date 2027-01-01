@@ -36,11 +36,11 @@ repos:
       - id: markdown-toc
         exclude: ^docs
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.24.0
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
   - repo: https://github.com/golangci/golangci-lint
-    rev: v2.15.0
+    rev: v2.16.0
     hooks:
       - id: golangci-lint
   - repo: https://github.com/mrsimonemms/toodaloo
